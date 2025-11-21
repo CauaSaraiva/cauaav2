@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Gestão de Treinamento</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header card">
+      <div class="brand"><div class="logo">CT</div><div><div class="title">Gestão de Treinamento</div><div class="subtitle">Acesse sua conta</div></div></div>
+      <nav><a class="small" href="index.html">Painel</a></nav>
+    </header>
+
+    <main style="max-width:480px;margin:28px auto">
+      <div class="card">
+        <h2>Entrar</h2>
+        <form id="loginForm" onsubmit="return false" style="margin-top:12px;display:grid;gap:10px">
+          <input id="email" placeholder="Email" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <input id="password" type="password" placeholder="Senha" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" onclick="login()">Entrar</button>
+            <a class="small" href="cadastrar.html">Cadastrar</a>
+          </div>
+        </form>
+        <p class="subtitle" style="margin-top:12px">Este é um exemplo de login local (dados não são enviados ao servidor).</p>
+      </div>
+    </main>
+  </div>
+
+<script>
+function login(){
+  const email=document.getElementById('email').value.trim();
+  const pwd=document.getElementById('password').value;
+  if(!email||!pwd){ alert('Preencha email e senha.'); return; }
+  // fake auth: accept any
+  alert('Login bem-sucedido — acesso concedido (simulação).');
+  window.location.href='index.html';
+}
+</script>
+</body>
+</html>

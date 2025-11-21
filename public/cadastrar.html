@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastrar — Gestão de Treinamento</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header card">
+      <div class="brand"><div class="logo">CT</div><div><div class="title">Gestão de Treinamento</div><div class="subtitle">Criar conta</div></div></div>
+      <nav><a class="small" href="index.html">Painel</a></nav>
+    </header>
+
+    <main style="max-width:480px;margin:28px auto">
+      <div class="card">
+        <h2>Cadastrar</h2>
+        <form id="regForm" onsubmit="return false" style="margin-top:12px;display:grid;gap:10px">
+          <input id="name" placeholder="Nome completo" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <input id="email" placeholder="Email" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <input id="password" type="password" placeholder="Senha" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" onclick="register()">Criar conta</button>
+            <a class="small" href="login.html">Voltar</a>
+          </div>
+        </form>
+        <p class="subtitle" style="margin-top:12px">Cadastro simulado — os dados serão salvos localmente no navegador.</p>
+      </div>
+    </main>
+  </div>
+
+<script>
+function register(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const pwd=document.getElementById('password').value;
+  if(!name||!email||!pwd){ alert('Preencha todos os campos.'); return; }
+  // save to localStorage users list
+  const users = JSON.parse(localStorage.getItem('ct_users_v1')||'[]');
+  users.push({name,email,password:pwd});
+  localStorage.setItem('ct_users_v1', JSON.stringify(users));
+  alert('Conta criada (simulação). Faça login.');
+  window.location.href='login.html';
+}
+</script>
+</body>
+</html>
